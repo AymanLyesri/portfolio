@@ -24,7 +24,7 @@ export default function Navbar() {
       setScrollProgress(scrolled_progress);
 
       // Detect active section
-      const sections = ["about", "experience", "projects", "skills", "contact"];
+      const sections = ["home", "about", "experience", "projects", "skills", "contact"];
       const current = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
@@ -78,7 +78,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16">
             {/* Minimalistic Logo */}
             <a
-              href="#"
+              href="#home"
               className="group relative text-lg font-light tracking-wide text-white/90 hover:text-white transition-all duration-500"
             >
               <span className="relative inline-block">

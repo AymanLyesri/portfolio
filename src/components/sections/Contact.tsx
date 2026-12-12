@@ -9,6 +9,8 @@ import { useState } from "react";
 interface ContactProps {
   email: string;
   socialLinks: SocialLink[];
+  footerName: string;
+  footerRights: string;
 }
 
 const iconMap: Record<string, React.ReactElement> = {
@@ -50,7 +52,7 @@ const socialColors: Record<
   },
 };
 
-export default function Contact({ email, socialLinks }: ContactProps) {
+export default function Contact({ email, socialLinks, footerName, footerRights }: ContactProps) {
   const t = useTranslations("contact");
   const [emailCopied, setEmailCopied] = useState(false);
 
@@ -61,18 +63,27 @@ export default function Contact({ email, socialLinks }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-20 px-6 flex justify-center pb-20">
-      <div className="w-full max-w-5xl">
+    <section id="contact" className="snap-page px-4 sm:px-6">
+      <div className="shrink-0 w-full max-w-5xl mx-auto">
         <AnimatedSection>
           <SectionHeader title={t("title")} subtitle="" />
         </AnimatedSection>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+      <div
+        data-snap-scroll
+        tabIndex={0}
+        role="region"
+        aria-label={t("title")}
+        className="snap-scroll"
+      >
+        <div className="w-full max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
           {/* Contact Card */}
           <AnimatedSection
             delay={200}
             hover="spotlight"
-            className="relative bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 overflow-hidden"
+            className="relative bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 overflow-hidden"
           >
             <div className="relative">
               {/* Decorative Icon */}
@@ -184,7 +195,7 @@ export default function Contact({ email, socialLinks }: ContactProps) {
           <AnimatedSection
             delay={300}
             hover="glow"
-            className="relative bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-orange-500/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 overflow-hidden"
+            className="relative bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-orange-500/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 overflow-hidden"
           >
             <div className="relative">
               {/* Decorative Icon */}
@@ -264,7 +275,12 @@ export default function Contact({ email, socialLinks }: ContactProps) {
             </div>
           </AnimatedSection>
         </div>
+        </div>
       </div>
+
+      <footer className="shrink-0 border-t border-white/10 py-4 px-4 text-center text-xs text-gray-500">
+        © {new Date().getFullYear()} {footerName}. {footerRights}
+      </footer>
     </section>
   );
 }

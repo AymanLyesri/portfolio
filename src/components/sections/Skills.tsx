@@ -163,15 +163,15 @@ export default function Skills({ skills }: SkillsProps) {
     : groupedSkills;
 
   return (
-    <section id="skills" className="py-20 px-6 flex justify-center">
-      <div className="w-full max-w-6xl">
+    <section id="skills" className="snap-page px-4 sm:px-6">
+      <div className="shrink-0 w-full max-w-6xl mx-auto">
         <AnimatedSection>
           <SectionHeader title={t("title")} subtitle="" />
         </AnimatedSection>
 
         {/* Category Filter Pills */}
         <AnimatedSection delay={100}>
-          <div className="flex flex-wrap gap-3 justify-center mb-12">
+          <div className="flex flex-wrap gap-3 justify-center mb-6">
             <button
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
@@ -204,9 +204,18 @@ export default function Skills({ skills }: SkillsProps) {
             })}
           </div>
         </AnimatedSection>
+      </div>
 
+      <div
+        data-snap-scroll
+        tabIndex={0}
+        role="region"
+        aria-label={t("title")}
+        className="snap-scroll"
+      >
+        <div className="w-full max-w-6xl mx-auto">
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Object.entries(filteredCategories).map(
             ([category, categorySkills], idx) => {
               const info = categoryInfo[category as keyof typeof categoryInfo];
@@ -215,7 +224,7 @@ export default function Skills({ skills }: SkillsProps) {
                   key={category}
                   delay={idx * 100}
                   hover="glow"
-                  className={`relative bg-gradient-to-br ${info.color} backdrop-blur-sm border ${info.borderColor} rounded-xl p-6 transition-all duration-300 overflow-hidden`}
+                  className={`relative bg-gradient-to-br ${info.color} backdrop-blur-sm border ${info.borderColor} rounded-xl p-4 transition-all duration-300 overflow-hidden`}
                 >
                   <div className="relative">
                     {/* Category Header */}
@@ -243,6 +252,7 @@ export default function Skills({ skills }: SkillsProps) {
               );
             }
           )}
+        </div>
         </div>
       </div>
     </section>

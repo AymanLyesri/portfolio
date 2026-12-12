@@ -7,6 +7,7 @@ export default function ThreeBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!mountRef.current) return;
 
     // Scene setup
@@ -100,8 +101,9 @@ export default function ThreeBackground() {
     // Animation
     const clock = new THREE.Clock();
 
+    let raf = 0;
     const animate = () => {
-      requestAnimationFrame(animate);
+      raf = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
       // Slowly rotate particles
@@ -128,6 +130,7 @@ export default function ThreeBackground() {
 
     // Cleanup
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
       if (mountRef.current) {

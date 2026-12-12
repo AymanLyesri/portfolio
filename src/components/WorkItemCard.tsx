@@ -20,7 +20,7 @@ export default function WorkItemCard({ item, type }: WorkItemCardProps) {
   return (
     <AnimatedSection
       hover="spotlight"
-      className="relative bg-black/40 backdrop-blur-sm border border-white/10 rounded-lg p-6 hover:border-white/30 hover:bg-black/60 transition-all duration-300 overflow-hidden"
+      className="relative bg-black/40 backdrop-blur-sm border border-white/10 rounded-lg p-4 hover:border-white/30 hover:bg-black/60 transition-all duration-300 overflow-hidden"
     >
       {/* Project Screenshot Preview - Only for projects with live URLs */}
       {type === "project" && item.liveUrl && (
@@ -51,12 +51,12 @@ export default function WorkItemCard({ item, type }: WorkItemCardProps) {
         <span className="text-xs text-gray-500 md:text-right">{item.date}</span>
       </div>
 
-      <p className="relative text-gray-300 text-sm leading-relaxed mb-6">
+      <p className="relative text-gray-300 text-sm leading-relaxed mb-4">
         {item.description}
       </p>
 
       {item.highlights && item.highlights.length > 0 && (
-        <ul className="relative mb-6 space-y-2">
+        <ul className="relative mb-4 space-y-2">
           {item.highlights.map((highlight, idx) => (
             <li key={idx} className="text-sm text-gray-400 flex items-start">
               <span className="text-white mr-3 mt-0.5">·</span>
@@ -67,7 +67,7 @@ export default function WorkItemCard({ item, type }: WorkItemCardProps) {
       )}
 
       {item.quotes && item.quotes.length > 0 && (
-        <div className="relative mb-6 space-y-4">
+        <div className="relative mb-4 space-y-4">
           {item.quotes
             .slice(0, showAllQuotes ? item.quotes.length : 2)
             .map((testimonial, idx) => (
@@ -142,7 +142,7 @@ export default function WorkItemCard({ item, type }: WorkItemCardProps) {
         </div>
       )}
 
-      <div className="relative flex flex-wrap gap-2 mb-6">
+      <div className="relative flex flex-wrap gap-2 mb-4">
         {item.technologies.map((tech) => (
           <span
             key={tech}

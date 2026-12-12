@@ -24,23 +24,16 @@ export default async function Home({
       <Navbar />
 
       <Hero />
-      <div className="w-full gap-16 flex flex-col items-center">
-        <About />
-        <Experience experiences={portfolioData.experiences} />
-        <Projects projects={portfolioData.projects} />
-        <Skills skills={portfolioData.skills} />
-        <Contact
-          email={portfolioData.contact.email}
-          socialLinks={portfolioData.contact.socialLinks}
-        />
-      </div>
-
-      {/* Footer */}
-      <footer className="mt-64 py-8 px-4 text-center text-gray-500 border-t border-gray-800">
-        <p>
-          © {new Date().getFullYear()} {portfolioData.hero.name}. {t("rights")}
-        </p>
-      </footer>
+      <About />
+      <Experience experiences={portfolioData.experiences} />
+      <Projects projects={portfolioData.projects} />
+      <Skills skills={portfolioData.skills} />
+      <Contact
+        email={portfolioData.contact.email}
+        socialLinks={portfolioData.contact.socialLinks}
+        footerName={portfolioData.hero.name}
+        footerRights={t("rights")}
+      />
     </main>
   );
 }

@@ -12,18 +12,28 @@ export default function Experience({ experiences }: ExperienceProps) {
   const t = useTranslations("experience");
 
   return (
-    <section id="experience" className="py-20 px-6 flex justify-center">
-      <div className="w-full max-w-6xl">
+    <section id="experience" className="snap-page px-4 sm:px-6">
+      <div className="shrink-0 w-full max-w-6xl mx-auto">
         <AnimatedSection>
           <SectionHeader title={t("title")} subtitle="" />
         </AnimatedSection>
+      </div>
 
-        <div className="space-y-6 flex flex-col gap-6">
+      <div
+        data-snap-scroll
+        tabIndex={0}
+        role="region"
+        aria-label={t("title")}
+        className="snap-scroll"
+      >
+        <div className="w-full max-w-6xl mx-auto">
+        <div className="grid gap-4 lg:grid-cols-2">
           {experiences.map((exp, index) => (
             <AnimatedSection delay={index * 100}>
               <WorkItemCard item={exp} type="experience" />
             </AnimatedSection>
           ))}
+        </div>
         </div>
       </div>
     </section>

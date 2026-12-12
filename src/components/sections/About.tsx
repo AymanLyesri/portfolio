@@ -33,17 +33,26 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="py-20 px-6 flex justify-center">
-      <div className="w-full max-w-6xl">
+    <section id="about" className="snap-page px-4 sm:px-6">
+      <div className="shrink-0 w-full max-w-6xl mx-auto">
         <AnimatedSection>
           <SectionHeader title={t("title")} subtitle="" />
         </AnimatedSection>
+      </div>
 
+      <div
+        data-snap-scroll
+        tabIndex={0}
+        role="region"
+        aria-label={t("title")}
+        className="snap-scroll"
+      >
+        <div className="w-full max-w-6xl mx-auto">
         <AnimatedSection
           className="flex flex-col md:flex-row gap-6 md:gap-0"
           delay={200}
         >
-          <div className="w-full md:w-69 self-stretch overflow-hidden">
+          <div className="w-full md:w-69 self-stretch overflow-hidden h-52 md:h-auto shrink-0">
             <img
               src="https://avatars.githubusercontent.com/u/80812811?v=4"
               alt="Profile"
@@ -100,6 +109,7 @@ export default function About() {
             </div>
           </div>
         </AnimatedSection>
+        </div>
       </div>
     </section>
   );

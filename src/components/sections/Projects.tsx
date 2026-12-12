@@ -68,11 +68,21 @@ export default function Projects({ projects }: ProjectsProps) {
   }, [projects]);
 
   return (
-    <section id="projects" className="py-20 px-4 flex justify-center">
-      <div className="w-full max-w-6xl">
+    <section id="projects" className="snap-page px-4 sm:px-6">
+      <div className="shrink-0 w-full max-w-6xl mx-auto">
         <AnimatedSection>
           <SectionHeader title={t("title")} subtitle="" />
         </AnimatedSection>
+      </div>
+
+      <div
+        data-snap-scroll
+        tabIndex={0}
+        role="region"
+        aria-label={t("title")}
+        className="snap-scroll"
+      >
+        <div className="w-full max-w-6xl mx-auto">
 
         {loading && (
           <div className="text-center py-12">
@@ -90,13 +100,14 @@ export default function Projects({ projects }: ProjectsProps) {
           columnClassName="pl-6 bg-clip-padding"
         >
           {enrichedProjects.map((project, index) => (
-            <div className="mb-6">
+            <div className="mb-4">
               <AnimatedSection delay={index * 100}>
                 <WorkItemCard item={project} type="project" />
               </AnimatedSection>
             </div>
           ))}
         </Masonry>
+        </div>
       </div>
     </section>
   );
