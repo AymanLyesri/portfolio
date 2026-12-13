@@ -3,40 +3,22 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeader from "@/components/SectionHeader";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
 
 export default function About() {
   const t = useTranslations("about");
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      setMousePosition({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      });
-    };
-
-    const card = cardRef.current;
-    if (card) {
-      card.addEventListener("mousemove", handleMouseMove);
-    }
-
-    return () => {
-      if (card) {
-        card.removeEventListener("mousemove", handleMouseMove);
-      }
-    };
-  }, []);
+  const paragraphs: string[] = [];
+  const sentences = t("bio").split(". ");
+  for (let idx = 0; idx < sentences.length; idx += 3) {
+    const joined = sentences.slice(idx, idx + 3).join(". ");
+    paragraphs.push(joined.endsWith(".") ? joined : `${joined}.`);
+  }
 
   return (
     <section id="about" className="snap-page px-4 sm:px-6">
-      <div className="shrink-0 w-full max-w-6xl mx-auto">
+      <div className="mx-auto w-full max-w-6xl shrink-0">
         <AnimatedSection>
-          <SectionHeader title={t("title")} subtitle="" />
+          <SectionHeader index="02" title={t("title")} />
         </AnimatedSection>
       </div>
 
@@ -47,68 +29,33 @@ export default function About() {
         aria-label={t("title")}
         className="snap-scroll"
       >
-        <div className="w-full max-w-6xl mx-auto">
-        <AnimatedSection
-          className="flex flex-col md:flex-row gap-6 md:gap-0"
-          delay={200}
-        >
-          <div className="w-full md:w-69 self-stretch overflow-hidden h-52 md:h-auto shrink-0">
-            <img
-              src="https://avatars.githubusercontent.com/u/80812811?v=4"
-              alt="Profile"
-              className="h-full w-full object-cover object-center rounded-lg md:rounded-l-lg md:rounded-r-none"
-              style={{
-                maskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 20%, black 100%) md:linear-gradient(to right, transparent 0%, black 40%, black 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 20%, black 100%) md:linear-gradient(to right, transparent 0%, black 40%, black 100%)",
-              }}
-            />
-          </div>
-          <div
-            ref={cardRef}
-            className="rounded-lg md:rounded-l-none group relative bg-black/40 backdrop-blur-sm
-               border border-white/10 rounded-lg p-6 md:p-10 hover:border-white/30
-               hover:bg-black/60 transition-all duration-300 flex-1"
-          >
-            {/* Spotlight effect */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-              style={{
-                background: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 255, 255, 0.1), transparent 40%)`,
-              }}
-            />
-            <div className="relative space-y-4">
-              {t("bio")
-                .split(". ")
-                .map((sentence, idx) => {
-                  // Group sentences into paragraphs (approximately 3-4 sentences each)
-                  const sentencesPerParagraph = 3;
-                  const paragraphIndex = Math.floor(
-                    idx / sentencesPerParagraph
-                  );
-                  const isFirstInParagraph = idx % sentencesPerParagraph === 0;
-
-                  if (!isFirstInParagraph) return null;
-
-                  const paragraphSentences = t("bio")
-                    .split(". ")
-                    .slice(idx, idx + sentencesPerParagraph)
-                    .join(". ");
-
-                  return (
-                    <p
-                      key={idx}
-                      className="text-base text-gray-300 leading-relaxed"
-                    >
-                      {paragraphSentences}
-                      {!paragraphSentences.endsWith(".") ? "." : ""}
-                    </p>
-                  );
-                })}
+        <div className="mx-auto w-full max-w-6xl">
+          <AnimatedSection delay={200}>
+            <div className="grid gap-8 pb-8 lg:grid-cols-12">
+              <div className="relative lg:col-span-4">
+                <span className="absolute left-0 top-0 z-10 h-10 w-10 border-l-2 border-t-2 border-accent" aria-hidden="true" />
+                <img
+                  src="https://avatars.githubusercontent.com/u/80812811?v=4"
+                  alt="Profile"
+                  className="aspect-[16/10] w-full border border-line object-cover object-center lg:aspect-[4/5]"
+                />
+              </div>
+              <div className="lg:col-span-7 lg:col-start-6">
+                {paragraphs.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={
+                      idx === 0
+                        ? "font-display text-xl leading-snug text-foreground sm:text-2xl"
+                        : "mt-6 border-t border-line pt-6 leading-relaxed text-muted"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
-          </div>
-        </AnimatedSection>
+          </AnimatedSection>
         </div>
       </div>
     </section>

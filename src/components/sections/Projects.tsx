@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Masonry from "react-masonry-css";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeader from "@/components/SectionHeader";
-import WorkItemCard from "@/components/WorkItemCard";
+import ProjectCard from "@/components/ProjectCard";
 import { WorkItem } from "@/types/portfolio";
 import { useTranslations } from "next-intl";
 
@@ -69,9 +68,9 @@ export default function Projects({ projects }: ProjectsProps) {
 
   return (
     <section id="projects" className="snap-page px-4 sm:px-6">
-      <div className="shrink-0 w-full max-w-6xl mx-auto">
+      <div className="mx-auto w-full max-w-6xl shrink-0">
         <AnimatedSection>
-          <SectionHeader title={t("title")} subtitle="" />
+          <SectionHeader index="04" title={t("title")} />
         </AnimatedSection>
       </div>
 
@@ -82,31 +81,21 @@ export default function Projects({ projects }: ProjectsProps) {
         aria-label={t("title")}
         className="snap-scroll"
       >
-        <div className="w-full max-w-6xl mx-auto">
-
-        {loading && (
-          <div className="text-center py-12">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-white border-r-transparent"></div>
-            <p className="mt-4 text-gray-400">{t("loading")}</p>
-          </div>
-        )}
-
-        <Masonry
-          breakpointCols={{
-            default: 2,
-            768: 1,
-          }}
-          className="flex -ml-6 w-auto"
-          columnClassName="pl-6 bg-clip-padding"
-        >
-          {enrichedProjects.map((project, index) => (
-            <div className="mb-4">
-              <AnimatedSection delay={index * 100}>
-                <WorkItemCard item={project} type="project" />
-              </AnimatedSection>
+        <div className="mx-auto w-full max-w-6xl">
+          {loading && (
+            <div className="py-12 text-center">
+              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-accent border-r-transparent"></div>
+              <p className="mt-4 font-mono text-xs uppercase text-muted">{t("loading")}</p>
             </div>
-          ))}
-        </Masonry>
+          )}
+
+          <div className="grid items-start gap-4 pb-6 md:grid-cols-2">
+            {enrichedProjects.map((project, index) => (
+              <AnimatedSection key={project.title} delay={index * 100}>
+                <ProjectCard item={project} index={index} />
+              </AnimatedSection>
+            ))}
+          </div>
         </div>
       </div>
     </section>

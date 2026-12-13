@@ -1,6 +1,6 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeader from "@/components/SectionHeader";
-import WorkItemCard from "@/components/WorkItemCard";
+import ExperienceRow from "@/components/ExperienceRow";
 import { WorkItem } from "@/types/portfolio";
 import { useTranslations } from "next-intl";
 
@@ -13,9 +13,9 @@ export default function Experience({ experiences }: ExperienceProps) {
 
   return (
     <section id="experience" className="snap-page px-4 sm:px-6">
-      <div className="shrink-0 w-full max-w-6xl mx-auto">
+      <div className="mx-auto w-full max-w-6xl shrink-0">
         <AnimatedSection>
-          <SectionHeader title={t("title")} subtitle="" />
+          <SectionHeader index="03" title={t("title")} />
         </AnimatedSection>
       </div>
 
@@ -26,14 +26,14 @@ export default function Experience({ experiences }: ExperienceProps) {
         aria-label={t("title")}
         className="snap-scroll"
       >
-        <div className="w-full max-w-6xl mx-auto">
-        <div className="grid gap-4 lg:grid-cols-2">
-          {experiences.map((exp, index) => (
-            <AnimatedSection delay={index * 100}>
-              <WorkItemCard item={exp} type="experience" />
-            </AnimatedSection>
-          ))}
-        </div>
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="divide-y divide-line border-y border-line pb-2">
+            {experiences.map((exp, index) => (
+              <AnimatedSection key={exp.title} delay={index * 100}>
+                <ExperienceRow item={exp} index={index} />
+              </AnimatedSection>
+            ))}
+          </div>
         </div>
       </div>
     </section>

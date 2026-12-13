@@ -67,5 +67,9 @@
     "showLess": "Show Less",
     "showMore": "Show More",
     "moreCount": "more"
+  },
+  "donation": {
+    "label": "Donate",
+    "close": "Close"
   }
 }
