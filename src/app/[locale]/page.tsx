@@ -5,7 +5,7 @@ import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
-import ThreeBackground from "@/components/ThreeBackground";
+import ParticleWave from "@/components/ParticleWave";
 import { getPortfolioData } from "@/data/get-portfolio-data";
 import { getTranslations } from "next-intl/server";
 
@@ -19,12 +19,11 @@ export default async function Home({
   const t = await getTranslations("footer");
 
   return (
-    <main className="min-h-screen relative">
-      <ThreeBackground />
-      <Navbar />
-
-      <Hero />
-      <div className="w-full gap-16 flex flex-col items-center">
+    <>
+      <ParticleWave />
+      <main className="min-h-screen relative z-10 text-foreground">
+        <Navbar />
+        <Hero />
         <About />
         <Experience experiences={portfolioData.experiences} />
         <Projects projects={portfolioData.projects} />
@@ -32,15 +31,10 @@ export default async function Home({
         <Contact
           email={portfolioData.contact.email}
           socialLinks={portfolioData.contact.socialLinks}
+          footerName={portfolioData.hero.name}
+          footerRights={t("rights")}
         />
-      </div>
-
-      {/* Footer */}
-      <footer className="mt-64 py-8 px-4 text-center text-gray-500 border-t border-gray-800">
-        <p>
-          © {new Date().getFullYear()} {portfolioData.hero.name}. {t("rights")}
-        </p>
-      </footer>
-    </main>
+      </main>
+    </>
   );
 }

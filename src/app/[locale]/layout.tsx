@@ -3,20 +3,9 @@ import { notFound } from "next/navigation";
 import { getTranslations, getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
-import MouseGradient from "@/components/MouseGradient";
 import { Analytics } from "@vercel/analytics/next";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import DonationButton from "@/components/DonationButton";
 
 export async function generateMetadata({
   params,
@@ -71,15 +60,10 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        <script src="https://donations-aymanlyesri.vercel.app/widget.js"></script>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
-          <MouseGradient />
           {children}
+          <DonationButton />
           <Analytics />
         </NextIntlClientProvider>
       </body>
